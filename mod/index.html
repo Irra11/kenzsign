@@ -318,7 +318,7 @@ function render(){
   });
 }
 async function load(){
-  const slow = setTimeout(() => { $("msg").textContent = "Server កំពុងភ្ញាក់ សូមរង់ចាំបន្តិច (រហូតដល់ 50 វិនាទី)..."; $("msg").className = "msg"; }, 4000);
+  const slow = setTimeout(() => { $("msg").textContent = "សូមរង់ចាំបន្តិច..."; $("msg").className = "msg"; }, 4000);
   try { all = await api("/api/products"); $("msg").textContent = ""; render(); restore(); }
   catch (e) { $("grid").textContent = ""; $("msg").textContent = e.message + " · នឹងព្យាយាមម្តងទៀតក្នុង 8 វិនាទី"; $("msg").className = "msg bad"; setTimeout(load, 8000); }
   finally { clearTimeout(slow); }
