@@ -152,47 +152,30 @@ dialog h3{margin:0 0 4px;font-size:1.12rem;line-height:1.5}
 
 
 
-/* ---------- KHQR Card Checkout UI (iPhone / Safari tuned) ---------- */
+
+/* ---------- KHQR Card Checkout UI ---------- */
 .khqr-dlg {
-  width: min(390px, calc(100% - 24px));
-  max-width: calc(100% - 24px);
-  max-height: min(92dvh, calc(100% - 24px));
-  margin: auto;
+  width: min(390px, calc(100vw - 24px));
   border: 0;
   border-radius: 22px;
   background: #ffffff;
   color: #111827;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
+  overflow: hidden;
   padding: 0;
 }
 
-.khqr-dlg:not([open]) {
-  display: none;
-}
-
-.khqr-dlg::backdrop {
-  background: rgba(5, 7, 12, 0.72);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-
 .khqr-card {
-  position: relative;
   background: #ffffff;
   color: #111827;
   text-align: center;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .khqr-top {
   position: relative;
   background: #e1232e;
   color: #ffffff;
-  padding: calc(12px + env(safe-area-inset-top, 0px) * 0.25) 16px 18px;
+  padding: 12px 16px 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -210,7 +193,6 @@ dialog h3{margin:0 0 4px;font-size:1.12rem;line-height:1.5}
   border-style: solid;
   border-width: 0 26px 26px 0;
   border-color: transparent #e1232e transparent transparent;
-  pointer-events: none;
 }
 
 .khqr-handle {
@@ -221,25 +203,14 @@ dialog h3{margin:0 0 4px;font-size:1.12rem;line-height:1.5}
 }
 
 .khqr-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   font-size: 1.55rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   line-height: 1;
 }
 
-.khqr-logo img {
-  height: 30px;
-  width: auto;
-  max-width: 140px;
-  object-fit: contain;
-  display: block;
-}
-
 .khqr-body {
-  padding: 20px 20px 18px;
+  padding: 20px 22px 18px;
 }
 
 .khqr-merchant {
@@ -282,11 +253,11 @@ dialog h3{margin:0 0 4px;font-size:1.12rem;line-height:1.5}
 
 .khqr-dash {
   border-top: 2px dashed #e5e7eb;
-  margin: 2px -20px 18px;
+  margin: 2px -22px 18px;
 }
 
 .khqr-qr {
-  width: min(232px, 100%);
+  width: 232px;
   aspect-ratio: 1 / 1;
   margin: 0 auto 14px;
   padding: 8px;
@@ -321,9 +292,6 @@ dialog h3{margin:0 0 4px;font-size:1.12rem;line-height:1.5}
   padding: 8px 14px;
   border-radius: 10px;
   transition: background 0.15s;
-  touch-action: manipulation;
-  -webkit-appearance: none;
-  appearance: none;
 }
 
 .khqr-dl:hover {
@@ -378,9 +346,6 @@ dialog h3{margin:0 0 4px;font-size:1.12rem;line-height:1.5}
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  touch-action: manipulation;
-  -webkit-appearance: none;
-  appearance: none;
 }
 
 .khqr-close:hover {
@@ -391,25 +356,10 @@ dialog h3{margin:0 0 4px;font-size:1.12rem;line-height:1.5}
 .khqr-dlg #doneView {
   background: #12151c;
   color: #f3f5f8;
-  padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
 }
 
-@media (max-width: 420px) {
-  .khqr-dlg {
-    width: calc(100% - 16px);
-    max-width: calc(100% - 16px);
-    max-height: calc(100dvh - 16px);
-    border-radius: 20px;
-  }
 
-  .khqr-body {
-    padding: 18px 16px 16px;
-  }
 
-  .khqr-dash {
-    margin: 2px -16px 16px;
-  }
-}
 .khqr-logo {
   display: flex;
   align-items: center;
