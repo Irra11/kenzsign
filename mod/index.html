@@ -656,24 +656,42 @@ $("pay").onclick = async () => {
 let lastItems = [];
 function showCheckout(o){
   stop();
-  $("qr").src = o.qr; $("qrbox").classList.remove("dim");
-  $("ttl").textContent = o.title || ""; $("amt").textContent = money(o.amount);
+  $("qr").src = o.qr;
+  $("qrbox").classList.remove("dim", "expired");
+  $("ttl").textContent = o.title || "";
+  $("amt").textContent = Number(o.amount || 0).toFixed(2);
   $("ref").textContent = "Reference: " + o.reference;
   $("state").innerHTML = '<span class=""></span>';
-  $("payView").hidden = false; $("doneView").hidden = true; openDlg($("dlg"));
-  const total = 300, end = Date.now() + o.expires_in * 1000;
-  const paint = () => { const left = Math.max(0, Math.round((end - Date.now()) / 1000)); $("timer").textContent = fmt(left); $("barfill").style.transform = "scaleX(" + Math.min(1, left / total) + ")"; };
-  paint(); tick = setInterval(paint, 1000);
+
+  // Cooldown / timer off
+  $("timer").hidden = true;
+  $("barfill").parentElement.hidden = true;
+
+  $("payView").hidden = false;
+  $("doneView").hidden = true;
+  openDlg($("dlg"));
+
   pollRef = o.reference;
   let busy = false;
   const check = async () => {
     if (busy || pollRef !== o.reference) return;
-    busy = true; let done = false;
+    busy = true;
+    let done = false;
     try {
-      const s = await api("/api/orders/" + o.reference);
+      const s = await api("/api/orders/" + encodeURIComponent(o.reference));
       if (pollRef !== o.reference) return;
-      if (s.status === "paid") { done = true; stop(); showDone(s); openDlg($("dlg")); load(); }
-      else if (s.status === "expired") { done = true; stop(); $("qrbox").classList.add("dim"); $("state").textContent = "QR ផុតកំណត់ · សូមបិទ រួចទិញម្តងទៀត"; }
+      if (s.status === "paid") {
+        done = true;
+        stop();
+        showDone(s);
+        openDlg($("dlg"));
+        load();
+      } else if (s.status === "expired") {
+        done = true;
+        stop();
+        $("qrbox").classList.add("dim", "expired");
+        $("state").textContent = "QR ផុតកំណត់ · សូមបិទ រួចទិញម្តងទៀត";
+      }
     } catch (_) {}
     finally { busy = false; }
     if (!done && pollRef === o.reference) poll = setTimeout(check, 3000);
