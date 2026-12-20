@@ -149,6 +149,231 @@ dialog h3{margin:0 0 4px;font-size:1.12rem;line-height:1.5}
   align-items: center;
   gap: 6px;
 }
+
+
+
+
+/* ---------- KHQR Card Checkout UI ---------- */
+.khqr-dlg {
+  width: min(390px, calc(100vw - 24px));
+  border: 0;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  padding: 0;
+}
+
+.khqr-card {
+  background: #ffffff;
+  color: #111827;
+  text-align: center;
+}
+
+.khqr-top {
+  position: relative;
+  background: #e1232e;
+  color: #ffffff;
+  padding: 12px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* White angled corner fold like the official KHQR slip */
+.khqr-top::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -26px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 26px 26px 0;
+  border-color: transparent #e1232e transparent transparent;
+}
+
+.khqr-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.khqr-logo {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.khqr-body {
+  padding: 20px 22px 18px;
+}
+
+.khqr-merchant {
+  text-align: left;
+  padding: 0 4px 14px;
+}
+
+.khqr-shop {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.khqr-product {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.khqr-amt {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.khqr-amt strong {
+  font-size: 1.95rem;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.khqr-amt span {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.khqr-dash {
+  border-top: 2px dashed #e5e7eb;
+  margin: 2px -22px 18px;
+}
+
+.khqr-qr {
+  width: 232px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 14px;
+  padding: 8px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.khqr-scan {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.khqr-or {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 6px 0 10px;
+}
+
+.khqr-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  color: #0ea5a4;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+
+.khqr-dl:hover {
+  background: rgba(14, 165, 164, 0.08);
+}
+
+.khqr-hint {
+  margin: 4px 0 14px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #6b7280;
+}
+
+.khqr-status {
+  background: #f3f4f6;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.khqr-status .bar {
+  width: 100%;
+  background: #e5e7eb;
+}
+
+.khqr-status .time {
+  color: #111827;
+  font-size: 0.82rem;
+}
+
+.khqr-status .state {
+  color: #374151;
+  font-size: 0.82rem;
+}
+
+.khqr-status .ref {
+  color: #6b7280;
+  font-size: 0.74rem;
+}
+
+.khqr-close {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #374151;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.khqr-close:hover {
+  background: #f9fafb;
+}
+
+/* Keep the success view (#doneView) in your dark KENZ theme */
+.khqr-dlg #doneView {
+  background: #12151c;
+  color: #f3f5f8;
+}
+
+
+
+.khqr-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.khqr-logo img {
+  height: 60px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  display: block;
+}
 </style>
 </head>
 <body>
@@ -207,27 +432,76 @@ dialog h3{margin:0 0 4px;font-size:1.12rem;line-height:1.5}
 </dialog>
 
 <!-- checkout -->
-<dialog id="dlg" aria-labelledby="dt">
-  <div id="payView">
-    <h3 id="dt">ស្កេនដើម្បីបង់ប្រាក់</h3>
-    <div class="pdesc" id="ttl" style="margin:0 0 6px"></div>
-    <div class="amt" id="amt"></div>
-    <div class="qrbox" id="qrbox"><img id="qr" alt="KHQR code"><div class="over">QR ផុតកំណត់<br>សូមបិទ រួចទិញម្តងទៀត</div></div>
-    <div class="bar"><i id="barfill"></i></div>
-    <div class="time" id="timer">05:00</div>
-    <div class="state" id="state"><span class="dot"></span>កំពុងរង់ចាំការទូទាត់</div>
-    <div class="ref" id="ref"></div>
-    <button class="btn ghost" id="cancel" type="button">បិទ</button>
+<dialog id="dlg" class="checkout-dlg khqr-dlg" aria-labelledby="dt">
+  <div id="payView" class="khqr-card">
+    <div class="khqr-top">
+      <div class="khqr-handle" aria-hidden="true"></div>
+     <div class="khqr-logo" id="dt">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHYAAABGCAYAAAAZ3WC8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAABQ5JREFUeAHtnU9sFFUYwL/3WsqfsktJ/ZMUYrbRhGKM9oBytSZ4kxJIvOhB40UuhAv1AEqReBAvLRe4GDjYI6TtxQPG9ijBw5oYsUmTbQ0FNUJot1jo7s7jfbPM8Dow3dnZN9PdL98vaTvTfX2d6W/ee9/3zTYjIEAh98a7IOGQFHJQ7+aAaVqUgrwAlXec0pneuT/nzNeEt1HI5bqkzJwGIY4D03ooNeI4bVpw/j7uumKrUrNTeq8fmNZFj2DHkQMoV+J+daSy1JZHO5SyctrdLPT15WSpowAMGRzhDEhZ2jQMDC0ceUiCEm8BQwq9vg5KXlsJIiAngSEJiyUKiyUKiyUKiyUKiyUKiyUKiyUKiyUKiyUKiyUKiyUKiyUKiyUKiyUKiyUKiyVKO1jgldnf/O0HVyfg7tBXoW3bdvXAy2PfQ/vuHv97d7/4Eh5cmYzVn8eW/fvgJd2v3+eQ7vPq5Jo22WOfQ/aTj0FmMxCH8q3bsKyPZ+n8xUjtN+tj2n7kIGx+523/fJ2lIjy8fgNWrk09c3w2sSI2KlGkJkXXqROu1EbA4+46dhSUllO8PBbaDoV2f3t2zXl64EW17cB77scO3dfi+QuJCE5tKt5Iqcj2I4Ngi851+kJZwfMMA9t0nzsLXSdPgG1SGbEbLRWRmafTb3nhNtzTUzV+jQKOwJ2nhvw+zL5MUOoOPd2bVKfcCVi9OeOO1nb9t9iqR2vn4YN+m+yn1Znk/jffgS0SF9sMUoPg+vvo+q+R25dvTbpSdp4cCm2D52lKxYvm348+c9dlk9U/ZuB/LRunYIwJUDSCcvGYVn6aAhskOhU3o1SkEnGkmpS0kPV48eKIvx0m1QRf+/uDD92R7IGzgsjEC+yCJDZim1VqEC9yfR5Ll8agdHOmVhduRN6xd4+/X0uqB0bI/x09Dj3TP7r7+LfCvmyM2kTEtopUBKNclBtGlFRr64EBfxtTmShSPbAtRsXemrvt/YHmFGtbKuaA3ee+rtlOZrOwUXTs7fO3MViql4e/3PDF4vnawLrYLfvXHpibpzUwUvECad9tL1VJAmEUPFYjTN1BzJ+JWzwJYl2sUyyuSQc6Dw/CshYbJ2BpFWSDAQ+u43+9Zvd/46yLXbn2s1437vihP444nJr/0QFFHLmYAixfmajZruP1PZBpsLJEiUSCJ5x+ERtyywsLkUpulYV9LNYgsXTHptwkWbr8A4SFXXHWy+eB6+YLF0b8YgRSz82EOCRaeWoFuRjFRolkKzrnjAvmq/d0ZmBWmjDNQpKSm/hNAJS7aBy8J7dtV+0ieVLE+d0Y4Cw2IAHzVbdwYVzQKDcbqC3bIpW7O80mF2+pYd64SVeLqulU+IdZ4gueR72kKTe1+7Fh0/IdXS9VxfjTXFTMNMy7XRYVs8CC54EBXbDvqHhyk56WU31rTNjItVX4Xo/ipTGIizvCjXpysOCCt+XqIY2Rm/p7noJyMf9MQ673e8sxg7agXBO8aOrtO2m5Yv7VNxUw5OB3KRKFxRKFxRKFxRKFxRKFxRKFxRKFxRKFxRKFxRKFxRKFxRKFxRKFxRKFxRKFxRKFxRJFKoB5YEiBjx+V+tM4MKQQIPISpMNiieE44ozsnf19Wm+PAkOF0d65/JwbPDkVOYwPlQWmtcEHA6NLeBIV4xOC8UnBwCO3lRn1nvaMOyL4aqGvPydLzrBSol8IxY8gbWIUiHml1DhIOd47m582X3sMp6RA5DZ8tKMAAAAASUVORK5CYII=" alt="KHQR">
+</div>
+    </div>
+
+    <div class="khqr-body">
+      <div class="khqr-merchant">
+        <div class="khqr-shop">KENZ SHOP</div>
+        <div class="khqr-product" id="ttl"></div>
+        <div class="khqr-amt">
+          <strong id="amt">0.00</strong>
+          <span>USD</span>
+        </div>
+      </div>
+
+      <div class="khqr-dash" aria-hidden="true"></div>
+
+      <div class="qrbox khqr-qr" id="qrbox">
+        <img id="qr" alt="KHQR code">
+        <div class="over">QR ផុតកំណត់<br>សូមបិទ រួចទិញម្តងទៀត</div>
+      </div>
+
+      <div class="khqr-scan">Scan to Pay</div>
+      <div class="khqr-or"></div>
+
+      <!-- <button class="khqr-dl" id="dlQr" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"/>
+          <path d="m7 10 5 5 5-5"/>
+          <path d="M5 21h14"/>
+        </svg>
+        <span></span>
+      </button> -->
+
+      <p class="khqr-hint">and upload to Mobile Banking app<br>supporting KHQR</p>
+
+      <div class="khqr-status">
+        <div class="bar"><i id="barfill"></i></div>
+        <div class="meta-row">
+          <div class="time" id="timer">05:00</div>
+          <div class="state" id="state"><span class="dot"></span>កំពុងរង់ចាំការទូទាត់</div>
+        </div>
+        <div class="ref" id="ref"></div>
+      </div>
+
+      <button class="khqr-close" id="cancel" type="button">បិទ</button>
+    </div>
   </div>
-  <div id="doneView" hidden>
-    <div class="check"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+
+  <div id="doneView" class="dlg-view" hidden>
+    <div class="check" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12l5 5 9-10"/>
+      </svg>
+    </div>
     <h3>ការទូទាត់ជោគជ័យ</h3>
     <div class="ref" id="dref"></div>
-    <a class="btn ok" id="dl" hidden rel="noopener"></a>
+    <a class="btn ok dl-btn" id="dl" hidden rel="noopener noreferrer"></a>
     <ul class="keys" id="dkeys"></ul>
-    <button class="btn" id="copyall" type="button">ចម្លងទាំងអស់</button>
-    <div class="warn" id="dwarn">សូមចម្លង ឬថតរូបអេក្រង់ទុក។ អាចមើលម្តងទៀតក្នុង «ការបញ្ជាទិញរបស់ខ្ញុំ» ដោយប្រើលេខ Reference។</div>
-    <button class="btn ghost" id="close" type="button">បិទ</button>
+    <div class="dlg-actions">
+      <button class="btn full" id="copyall" type="button">ចម្លងទាំងអស់</button>
+      <button class="btn ghost full" id="close" type="button">បិទ</button>
+    </div>
+    <div class="warn" id="dwarn">
+      សូមចម្លង ឬថតរូបអេក្រង់ទុក។ អាចមើលម្តងទៀតក្នុង «ការបញ្ជាទិញរបស់ខ្ញុំ» ដោយប្រើលេខ Reference។
+    </div>
   </div>
 </dialog>
 
@@ -358,7 +632,7 @@ function showCheckout(o){
   $("qr").src = o.qr; $("qrbox").classList.remove("dim");
   $("ttl").textContent = o.title || ""; $("amt").textContent = money(o.amount);
   $("ref").textContent = "Reference: " + o.reference;
-  $("state").innerHTML = '<span class="dot"></span>កំពុងរង់ចាំការទូទាត់';
+  $("state").innerHTML = '<span class=""></span>';
   $("payView").hidden = false; $("doneView").hidden = true; openDlg($("dlg"));
   const total = 300; let left = o.expires_in;
   const paint = () => { $("timer").textContent = fmt(left); $("barfill").style.transform = "scaleX(" + Math.min(1, left / total) + ")"; };
