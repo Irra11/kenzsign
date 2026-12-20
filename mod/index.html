@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0c0809">
 <title>KENZ SHOP · Key &amp; Account</title>
 <meta name="description" content="KENZ SHOP: ទិញ Key និង Account បង់ប្រាក់តាម Bakong KHQR ទទួលបានភ្លាមៗ ចុចចម្លងបានភ្លាម។">
+<link rel="preconnect" href="https://sellskinkenzv2.onrender.com" crossorigin>
+<link rel="preconnect" href="https://i.postimg.cc" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -374,6 +376,18 @@ dialog h3{margin:0 0 4px;font-size:1.12rem;line-height:1.5}
   object-fit: contain;
   display: block;
 }
+
+/* ---------- smoothness ---------- */
+button,a.btn,summary,.pill-btn{touch-action:manipulation}
+header{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,8,9,.97)}
+dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,3,4,.86)}
+body:has(dialog[open]){overflow:hidden}
+section.block{content-visibility:auto;contain-intrinsic-size:auto 320px}
+dialog[open]{animation:dlgpop .18s ease-out}
+@keyframes dlgpop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.thumb img{opacity:0;transition:opacity .25s}
+.thumb img.loaded{opacity:1}
+@media (hover:none){.card:hover{transform:none;box-shadow:none;border-color:var(--line)}}
 </style>
 </head>
 <body>
@@ -522,7 +536,7 @@ dialog h3{margin:0 0 4px;font-size:1.12rem;line-height:1.5}
 const API = "https://sellskinkenzv2.onrender.com";
 
 const $ = id => document.getElementById(id);
-let all = [], cur = null, qty = 1, poll = null, tick = null;
+let all = [], cur = null, qty = 1, poll = null, tick = null, pollRef = null, checkNow = null;
 
 /* Safari-safe storage */
 const store = { get(k){try{return localStorage.getItem(k)}catch(_){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(_){}} };
@@ -537,17 +551,26 @@ if (!cid || !/^[A-Za-z0-9-]{16,64}$/.test(cid)) { cid = newId(); store.set("irra
 const openDlg = d => { if (d.open) return; d.showModal ? d.showModal() : d.setAttribute("open", ""); };
 const closeDlg = d => { d.close ? d.close() : d.removeAttribute("open"); };
 async function api(path, opts){
-  let r;
-  try { r = await fetch(API + path, opts); }
-  catch (_) { throw new Error("ភ្ជាប់ Server មិនបាន (" + API + ") · ពិនិត្យ API URL / CORS / https"); }
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.detail || "Server error " + r.status);
-  return j;
+  const isGet = !opts || !opts.method || opts.method === "GET";
+  for (let attempt = 0; ; attempt++) {
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 45000);
+    let r;
+    try { r = await fetch(API + path, { ...opts, signal: ac.signal }); }
+    catch (_) {
+      clearTimeout(to);
+      if (isGet && attempt < 1) { await new Promise(res => setTimeout(res, 1500)); continue; }
+      throw new Error("ភ្ជាប់ Server មិនបាន (" + API + ") · ពិនិត្យ API URL / CORS / https");
+    }
+    clearTimeout(to);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.detail || "Server error " + r.status);
+    return j;
+  }
 }
 const imgSrc = u => (u && u.charAt(0) === "/") ? API + u : u;
 const money = n => "$" + n.toFixed(2);
 const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-function stop(){ clearInterval(poll); clearInterval(tick); }
+function stop(){ clearInterval(poll); clearInterval(tick); pollRef = null; }
 
 /* ---------- copy (works on Safari/iOS too) ---------- */
 async function copyText(text, btn){
@@ -576,11 +599,11 @@ function render(){
   const q = $("search").value.trim().toLowerCase(), g = $("grid"); g.textContent = "";
   const list = all.filter(p => !q || (p.name + " " + p.desc).toLowerCase().includes(q));
   if (!list.length) { const e = document.createElement("div"); e.className = "empty"; e.textContent = all.length ? "រកមិនឃើញទំនិញ" : "មិនទាន់មានទំនិញ"; g.append(e); return; }
-  list.forEach(p => {
+  list.forEach((p, idx) => {
     const card = document.createElement("article"); card.className = "card";
     const th = document.createElement("div"); th.className = "thumb";
     const ph = document.createElement("div"); ph.className = "ph"; ph.textContent = p.name.trim().charAt(0).toUpperCase(); th.append(ph);
-    if (p.img) { const im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.onerror = () => im.remove(); im.src = imgSrc(p.img); th.append(im); }
+    if (p.img) { const im = document.createElement("img"); im.alt = ""; im.decoding = "async"; im.loading = idx < 4 ? "eager" : "lazy"; im.onload = () => im.classList.add("loaded"); im.onerror = () => im.remove(); im.src = imgSrc(p.img); th.append(im); }
     // (stock tag hidden)
     const body = document.createElement("div"); body.className = "cbody";
     const n = document.createElement("h3"); n.className = "cname"; n.textContent = p.name;
@@ -591,14 +614,18 @@ function render(){
     f.append(pr, b); body.append(n); if (p.desc) body.append(d); body.append(f); card.append(th, body); g.append(card);
   });
 }
+const CK = "kz_products_v1";
+function cachedProducts(){ try { const c = JSON.parse(store.get(CK) || "null"); return Array.isArray(c) ? c : null; } catch (_) { return null; } }
 async function load(){
+  if (!all.length) { const c = cachedProducts(); if (c && c.length) { all = c; render(); } }
   const slow = setTimeout(() => { $("msg").textContent = "សូមរង់ចាំបន្តិច..."; $("msg").className = "msg"; }, 4000);
-  try { all = await api("/api/products"); $("msg").textContent = ""; render(); restore(); }
-  catch (e) { $("grid").textContent = ""; $("msg").textContent = e.message + " · នឹងព្យាយាមម្តងទៀតក្នុង 8 វិនាទី"; $("msg").className = "msg bad"; setTimeout(load, 8000); }
+  try { all = await api("/api/products"); store.set(CK, JSON.stringify(all)); $("msg").textContent = ""; render(); restore(); }
+  catch (e) { if (!all.length) $("grid").textContent = ""; $("msg").textContent = e.message + " · នឹងព្យាយាមម្តងទៀតក្នុង 8 វិនាទី"; $("msg").className = "msg bad"; setTimeout(load, 8000); }
   finally { clearTimeout(slow); }
 }
 async function restore(){ try { const me = await api("/api/me/" + cid); if (me.active) showCheckout(me.active); } catch (_) {} }
-$("search").addEventListener("input", render);
+let st = null;
+$("search").addEventListener("input", () => { clearTimeout(st); st = setTimeout(render, 120); });
 
 /* ---------- product dialog ---------- */
 function paintQty(){
@@ -609,7 +636,7 @@ function paintQty(){
 function openProduct(p){
   cur = p; qty = 1; $("pmsg").textContent = "";
   $("pn").textContent = p.name; $("pd").textContent = p.desc || ""; $("pd").hidden = !p.desc;
-  const im = $("pimg"); im.hidden = true; if (p.img) { im.onload = () => im.hidden = false; im.onerror = () => im.hidden = true; im.src = imgSrc(p.img); }
+  const im = $("pimg"); im.removeAttribute("src"); im.hidden = !p.img; im.onerror = () => im.hidden = true; if (p.img) im.src = imgSrc(p.img);
   paintQty(); openDlg($("pdlg"));
 }
 $("qm").onclick = () => { qty--; paintQty(); };
@@ -634,17 +661,27 @@ function showCheckout(o){
   $("ref").textContent = "Reference: " + o.reference;
   $("state").innerHTML = '<span class=""></span>';
   $("payView").hidden = false; $("doneView").hidden = true; openDlg($("dlg"));
-  const total = 300; let left = o.expires_in;
-  const paint = () => { $("timer").textContent = fmt(left); $("barfill").style.transform = "scaleX(" + Math.min(1, left / total) + ")"; };
-  paint(); tick = setInterval(() => { left = Math.max(0, left - 1); paint(); }, 1000);
-  poll = setInterval(async () => {
+  const total = 300, end = Date.now() + o.expires_in * 1000;
+  const paint = () => { const left = Math.max(0, Math.round((end - Date.now()) / 1000)); $("timer").textContent = fmt(left); $("barfill").style.transform = "scaleX(" + Math.min(1, left / total) + ")"; };
+  paint(); tick = setInterval(paint, 1000);
+  pollRef = o.reference;
+  let busy = false;
+  const check = async () => {
+    if (busy || pollRef !== o.reference) return;
+    busy = true; let done = false;
     try {
       const s = await api("/api/orders/" + o.reference);
-      if (s.status === "paid") { stop(); showDone(s); openDlg($("dlg")); load(); }
-      else if (s.status === "expired") { stop(); $("qrbox").classList.add("dim"); $("state").textContent = "QR ផុតកំណត់ · សូមបិទ រួចទិញម្តងទៀត"; }
+      if (pollRef !== o.reference) return;
+      if (s.status === "paid") { done = true; stop(); showDone(s); openDlg($("dlg")); load(); }
+      else if (s.status === "expired") { done = true; stop(); $("qrbox").classList.add("dim"); $("state").textContent = "QR ផុតកំណត់ · សូមបិទ រួចទិញម្តងទៀត"; }
     } catch (_) {}
-  }, 4000);
+    finally { busy = false; }
+    if (!done && pollRef === o.reference) poll = setTimeout(check, 3000);
+  };
+  poll = setTimeout(check, 3000);
+  checkNow = () => { clearTimeout(poll); check(); };
 }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && pollRef && checkNow) checkNow(); });
 const DOWNLOAD_ICON_URL = "https://i.postimg.cc/C15h22Ln/download-(1).png";
 
 function showDone(s){
